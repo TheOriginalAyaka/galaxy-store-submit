@@ -1,0 +1,42 @@
+name: "Submit to Galaxy Store"
+description: "Upload and submit Android apps (APK/AAB) to Samsung Galaxy Store"
+author: "TheOriginalAyaka"
+branding:
+    icon: upload-cloud
+    color: blue
+
+inputs:
+    service-account-id:
+        description: "Samsung Service Account ID from Seller Portal"
+        required: true
+    private-key:
+        description: "Private key for JWT generation (Raw Key, base64 encoded or file path)"
+        required: true
+    content-id:
+        description: "Content ID of the app in Galaxy Store"
+        required: true
+    binary-path:
+        description: "Path to the APK or AAB file to upload"
+        required: true
+
+    gms:
+        description: "Google Mobile Services (Y/N)"
+        required: false
+        default: "N"
+
+    existing-binary-seq:
+        description: "Binary sequence for setting device group mapping information."
+        required: false
+
+    auto-submit:
+        description: "Automatically submit after upload"
+        required: false
+        default: "true"
+
+outputs:
+    status:
+        description: "Submission status"
+
+runs:
+    using: "node24"
+    main: "dist/index.js"

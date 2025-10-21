@@ -1,0 +1,25 @@
+{
+	"name": "galaxy-store-submit",
+	"description": "A GitHub action to submit Android apps (APK/AAB) to Samsung Galaxy Store",
+	"version": "1.0.0",
+	"main": "dist/index.js",
+	"scripts": {
+		"build": "bun run format && bun run lint && bun build src/index.ts --outdir=dist --target=node --minify",
+		"format": "biome format --write",
+		"lint": "biome lint --write"
+	},
+	"dependencies": {
+		"@actions/core": "^1.11.1",
+		"@actions/http-client": "^2.2.3",
+		"form-data": "^4.0.4",
+		"jsonwebtoken": "^9.0.2"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.2.6",
+		"@types/bun": "latest",
+		"@types/jsonwebtoken": "^9.0.10"
+	},
+	"peerDependencies": {
+		"typescript": "^5"
+	}
+}
